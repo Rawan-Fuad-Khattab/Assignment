@@ -1,0 +1,26 @@
+[
+    {
+        "merged": "/Users/sahar/.gradle/daemon/7.5/com.example.myapplication.app-mergeDebugResources-24:/layout/fragment_1.xml",
+        "source": "/Users/sahar/.gradle/daemon/7.5/com.example.myapplication.app-main-27:/layout/fragment_1.xml"
+    },
+    {
+        "merged": "/Users/sahar/.gradle/daemon/7.5/com.example.myapplication.app-mergeDebugResources-24:/layout/fragment_2.xml",
+        "source": "/Users/sahar/.gradle/daemon/7.5/com.example.myapplication.app-main-27:/layout/fragment_2.xml"
+    },
+    {
+        "merged": "com.example.myapplication.app-mergeDebugResources-24:/layout/fragment_2.xml",
+        "source": "com.example.myapplication.app-main-27:/layout/fragment_2.xml"
+    },
+    {
+        "merged": "/Users/sahar/.gradle/daemon/7.5/com.example.myapplication.app-mergeDebugResources-24:/layout/activity_main.xml",
+        "source": "/Users/sahar/.gradle/daemon/7.5/com.example.myapplication.app-main-27:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/Users/sahar/.gradle/daemon/7.5/com.example.myapplication.app-mergeDebugResources-24:/layout/fragment_3.xml",
+        "source": "/Users/sahar/.gradle/daemon/7.5/com.example.myapplication.app-main-27:/layout/fragment_3.xml"
+    },
+    {
+        "merged": "com.example.myapplication.app-mergeDebugResources-24:/layout/fragment_3.xml",
+        "source": "com.example.myapplication.app-main-27:/layout/fragment_3.xml"
+    }
+]

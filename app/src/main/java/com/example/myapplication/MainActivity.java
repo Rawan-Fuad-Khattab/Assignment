@@ -1,54 +1,105 @@
 package com.example.myapplication;
 
-import androidx.appcompat.app.AppCompatActivity;
+import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
-import com.example.myapplication.databinding.ActivityMainBinding;
+import android.os.Handler;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.util.Patterns;
+import android.widget.Button;
+import android.widget.EditText;
 
-public class MainActivity extends AppCompatActivity implements Fragment2.OnDataSendListener {
+import androidx.appcompat.app.AppCompatActivity;
 
-    private ActivityMainBinding binding;
-    private int currentFragment = 1;
+import com.google.android.material.snackbar.Snackbar;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText etEmail, etPassword;
+    Button btnLogin;
+
+    boolean doubleBack = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        binding = ActivityMainBinding.inflate(getLayoutInflater());
-        setContentView(binding.getRoot());
+        setContentView(R.layout.activity_main);
 
-        if (savedInstanceState == null) {
-            getSupportFragmentManager()
-                    .beginTransaction()
-                    .add(R.id.fragment_container, new Fragment1())
-                    .commit();
-        }
+        etEmail = findViewById(R.id.etEmail);
+        etPassword = findViewById(R.id.etPassword);
+        btnLogin = findViewById(R.id.btnLogin);
 
-        binding.buttonContinue.setOnClickListener(view -> {
-            if (currentFragment == 1) {
-                getSupportFragmentManager()
-                        .beginTransaction()
-                        .replace(R.id.fragment_container, new Fragment2())
-                        .addToBackStack(null)
-                        .commit();
-                currentFragment = 2;
-                binding.buttonContinue.setVisibility(View.GONE);
+        TextWatcher watcher = new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
             }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                validateInputs();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        };
+
+        etEmail.addTextChangedListener(watcher);
+        etPassword.addTextChangedListener(watcher);
+
+        btnLogin.setOnClickListener(v -> {
+            Intent intent =
+                    new Intent(MainActivity.this,
+                            ModeActivity.class);
+            startActivity(intent);
         });
     }
 
-    @Override
-    public void onDataSend(String name, String email, String gender) {
-        Fragment3 fragment3 = new Fragment3();
-        Bundle bundle = new Bundle();
-        bundle.putString("user_name", name);
-        bundle.putString("user_email", email);
-        bundle.putString("user_gender", gender);
-        fragment3.setArguments(bundle);
+    private void validateInputs() {
 
-        getSupportFragmentManager()
-                .beginTransaction()
-                .replace(R.id.fragment_container, fragment3)
-                .addToBackStack(null)
-                .commit();
+        String email = etEmail.getText().toString().trim();
+        String password = etPassword.getText().toString().trim();
+
+        boolean validEmail =
+                Patterns.EMAIL_ADDRESS.matcher(email).matches();
+
+        boolean validPassword =
+                password.length() >= 6;
+
+        if (!validEmail && email.length() > 0) {
+            etEmail.setError("Invalid Email");
+        } else {
+            etEmail.setError(null);
+        }
+
+        if (!validPassword && password.length() > 0) {
+            etPassword.setError("Password must be at least 6 characters");
+        } else {
+            etPassword.setError(null);
+        }
+
+        btnLogin.setEnabled(validEmail && validPassword);
+    }
+
+    @Override
+    public void onBackPressed() {
+
+        if (doubleBack) {
+            finishAffinity();
+            return;
+        }
+
+        doubleBack = true;
+
+        Snackbar.make(
+                findViewById(android.R.id.content),
+                "Press back again to exit",
+                Snackbar.LENGTH_SHORT
+        ).show();
+
+        new Handler().postDelayed(
+                () -> doubleBack = false,
+                2000
+        );
     }
 }
